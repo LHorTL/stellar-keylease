@@ -98,20 +98,28 @@ stellar-keylease/
 
 ---
 
-## Quick Start & Reproducible Verification
+## How to Run & Verify (Single-Command Demo)
 
-### Prerequisites
-- **Node.js 20+** (for crypto parity tests, MCP server, `x402` demo, Web Console & live RPC tests)
+### Zero-Setup Judge Verification (Recommended)
+Open the live Testnet console at **https://lhortl.github.io/stellar-keylease/** (no wallet extension required):
+1. Inspect live on-chain vault balance (`96.00 XLM`) and Lease `#1 (ACTIVE)` / `#2 (REVOKED)` fetched directly from `https://soroban-testnet.stellar.org`.
+2. Open **Live Adversarial Guardrails** -> click **Run All 5 Live Testnet Probes** to execute live Soroban `simulateTransaction` attacks (`ExceedsPerTxCap #14`, `InvalidMerkleProof #19`, `NullifierAlreadyUsed #17`, `LeaseRevoked #10`, and `Ed25519HostTrap`).
+3. Open **x402 & Receipt Verifier** -> click **Verify Genuine Receipt (4.00 XLM)** (`true`) and **Probe Tampered Amount (3.9999999 XLM)** (`false`).
+
+### Local Prerequisites
+- **Node.js 20+** (runs all JS crypto parity, MCP, live `x402`, and live Testnet RPC tests; zero secrets required)
 - **Rust 1.92+ & Stellar CLI 30+** (only needed if recompiling the Soroban WASM contract)
+- Optional environment variables (no secrets): `STELLAR_RPC_URL` (default `https://soroban-testnet.stellar.org`), `KEYLEASE_CONTRACT_ID` (default `CDH2QJUVBZVJY3FLW2R2ONH2SUA4ZMZEXYQ6TSVCXDMEILWS5IHY7ULX`).
 
-### 1. Run All JS, Crypto Parity, MCP, Live `x402` & Live Testnet Web RPC Tests
+### 1. Run Full Verification Suite in One Command
 ```bash
-npm install
-npm run test:crypto   # Bit-exact BN254 Poseidon2 parity with soroban-poseidon 30.0.0 golden vectors
-npm run test:mcp      # Self-test all 6 MCP JSON-RPC agent tools
-npm run demo:x402     # Live HTTP 402 -> Stellar Testnet verify_receipt -> HTTP 200 OK
-npm run web:build && npm run test:web   # Live Testnet XDR decode + 5 live adversarial guardrail probes
+npm install && npm run web:build && npm run test:all
 ```
+This runs:
+- `npm run test:crypto` — Bit-exact BN254 Poseidon2 parity with `soroban-poseidon 30.0.0` Rust golden vectors (`4/4`)
+- `npm run test:mcp` — Self-test of all 6 MCP JSON-RPC agent tools (`6/6`)
+- `npm run demo:x402` — Local HTTP 402 vendor paywall (`127.0.0.1`) verifying the live settled Stellar Testnet receipt (`402 -> tampered 402 -> 200 OK -> replay 402`)
+- `npm run test:web` — Live Stellar Testnet XDR decoding + all 5 live adversarial guardrail probes + UI/a11y/secret scan
 
 ### 2. Run Rust Soroban Unit & Adversarial Contract Tests (9/9)
 ```bash
@@ -140,6 +148,11 @@ npm run deploy:testnet
   }
 }
 ```
+
+### Honest Scope & Current Limitations
+- **Live on Stellar Testnet Protocol 30**: The Soroban contract (`CDH2QJUVBZVJY3FLW2R2ONH2SUA4ZMZEXYQ6TSVCXDMEILWS5IHY7ULX`), all 8 lifecycle transactions (including the `4.00 XLM` relayer-settled `x402` payment), BN254 Poseidon2 Merkle allowlist verification, `verify_receipt`, and all 5 live browser guardrail simulations run directly against `soroban-testnet.stellar.org`.
+- **Runs locally / off-chain**: The `x402` HTTP 402 paywall server (`scripts/x402_vendor_server.mjs`) and stdio MCP server (`mcp/keylease-mcp.mjs`) run locally in Node.js while calling live Stellar Testnet RPC; the browser verifier intentionally requires no Freighter/wallet key so any judge can test read/verify/adversarial probes in one click without Testnet XLM.
+- **Testnet only**: KeyLease is deployed on Stellar Testnet with disposable Friendbot accounts and has not undergone a third-party mainnet security audit yet.
 
 ---
 

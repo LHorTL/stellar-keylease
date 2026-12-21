@@ -319,7 +319,11 @@ function renderStaticDeployment(dep) {
   document.getElementById('kv-contract').replaceChildren(
     el('a', { class: 'table-link', href: dep.contractExplorerUrl, target: '_blank', rel: 'noopener noreferrer', text: dep.contractId }),
   );
-  document.getElementById('kv-wasm').textContent = `${dep.wasmHashHex} (${dep.wasmBytes.toLocaleString('en-US')} bytes)`;
+  document.getElementById('kv-wasm').replaceChildren(
+    el('span', { class: 'break-all', text: dep.wasmHashHex }),
+    document.createTextNode(' '),
+    el('span', { class: 'muted', style: 'white-space: nowrap;', text: `(${dep.wasmBytes.toLocaleString('en-US')} bytes)` }),
+  );
   document.getElementById('kv-sac').replaceChildren(
     el('a', { class: 'table-link', href: dep.token.explorerUrl, target: '_blank', rel: 'noopener noreferrer', text: dep.token.contractId }),
   );

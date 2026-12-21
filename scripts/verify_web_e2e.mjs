@@ -36,6 +36,7 @@ assert.ok(html.includes('hidden="until-found"'), 'Missing hidden="until-found" p
 assert.ok(html.includes('role="region"'), 'Missing role="region" on table wrappers');
 assert.ok(css.includes('container-type: inline-size'), 'Missing container query on table wrapper');
 assert.ok(css.includes('@container (width < 640px)'), 'Missing @container responsive table rule');
+assert.ok(css.includes('pointer-events: none;'), 'Hidden tabpanels must disable pointer-events to prevent grid occlusion');
 
 // 3. Zero secret leak scan across dist
 for (const [name, content] of [['index.html', html], ['styles.css', css], ['app.js', appJs], ['deployment.json', depRaw]]) {

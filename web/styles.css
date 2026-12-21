@@ -256,10 +256,11 @@ body {
 }
 
 .metric-value {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.25;
+  white-space: nowrap;
 }
 
 .metric-sub {
@@ -333,13 +334,21 @@ body {
   border-block-end: 3px solid var(--accent);
 }
 
-/* No padding/border/margin/bg on [role="tabpanel"] itself (hidden="until-found" pitfall) */
+/* No padding/border/margin/bg on [role="tabpanel"] itself (hidden="until-found" pitfall).
+   Inactive panels must not intercept pointer clicks when sharing grid-area: 1 / 1. */
 .panels-stack {
   display: grid;
 }
 
 [role="tabpanel"] {
   grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+}
+
+[role="tabpanel"][hidden] {
+  pointer-events: none;
+  z-index: 0;
 }
 
 .panel-inner {
