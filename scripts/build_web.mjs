@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Builds self-contained static GitHub Pages bundle into `web/dist/`.
+ * Builds self-contained static GitHub Pages bundle into `web/dist/`
+ * with deterministic content-hash cache-busting query strings on CSS/JS assets.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,8 +13,7 @@ const ROOT = path.resolve(__dirname, '..');
 const WEB_DIR = path.join(ROOT, 'web');
 const DIST_DIR = path.join(WEB_DIR, 'dist');
 
-const FILES = [
-  ['index.html', 'index.html'],
+const COPY_FILES = [
   ['styles.css', 'styles.css'],
   ['app.js', 'app.js'],
   [path.join('public', 'deployment.json'), 'deployment.json'],
@@ -21,17 +22,28 @@ const FILES = [
 fs.rmSync(DIST_DIR, { recursive: true, force: true });
 fs.mkdirSync(DIST_DIR, { recursive: true });
 
-for (const [srcRel, dstRel] of FILES) {
+const hashes = {};
+for (const [srcRel, dstRel] of COPY_FILES) {
   const src = path.join(WEB_DIR, srcRel);
   const dst = path.join(DIST_DIR, dstRel);
   if (!fs.existsSync(src)) {
     throw new Error(`Missing build input: ${src}`);
   }
+  const buf = fs.readFileSync(src);
+  hashes[dstRel] = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
   fs.mkdirSync(path.dirname(dst), { recursive: true });
-  fs.copyFileSync(src, dst);
+  fs.writeFileSync(dst, buf);
 }
+
+let html = fs.readFileSync(path.join(WEB_DIR, 'index.html'), 'utf8');
+html = html
+  .replace('./styles.css', `./styles.css?v=${hashes['styles.css']}`)
+  .replace('./app.js', `./app.js?v=${hashes['app.js']}`);
+fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html, 'utf8');
 
 // Prevent GitHub Pages Jekyll from hiding dotfiles/folders
 fs.writeFileSync(path.join(DIST_DIR, '.nojekyll'), '\n', 'utf8');
 
-console.log(`Built static web console to ${DIST_DIR} (${FILES.length} assets + .nojekyll)`);
+console.log(
+  `Built static web console to ${DIST_DIR} (styles=${hashes['styles.css']}, app=${hashes['app.js']}, deployment=${hashes['deployment.json']})`,
+);
