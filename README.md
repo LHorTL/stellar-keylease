@@ -1,6 +1,7 @@
 # KeyLease — Scoped AI-Agent Treasury & Private BN254 Poseidon2 Allowlists on Stellar Protocol 30
 
 > **Live Stellar Testnet Verifier (Zero Wallet Needed):** https://lhortl.github.io/stellar-keylease/  
+> **Live Testnet HD Walkthrough Video (MP4):** https://lhortl.github.io/stellar-keylease/keylease-demo.mp4  
 > **Live Testnet Contract ID (Protocol 30):** [`CDH2QJUVBZVJY3FLW2R2ONH2SUA4ZMZEXYQ6TSVCXDMEILWS5IHY7ULX`](https://stellar.expert/explorer/testnet/contract/CDH2QJUVBZVJY3FLW2R2ONH2SUA4ZMZEXYQ6TSVCXDMEILWS5IHY7ULX)  
 > **Built for:** Stellar Hacks: Full Orbit (Protocol 30 · Native BN254 Poseidon2 · x402 · MCP)
 

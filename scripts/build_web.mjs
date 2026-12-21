@@ -19,6 +19,10 @@ const COPY_FILES = [
   [path.join('public', 'deployment.json'), 'deployment.json'],
 ];
 
+const OPTIONAL_STATIC = [
+  [path.join('public', 'keylease-demo.mp4'), 'keylease-demo.mp4'],
+];
+
 fs.rmSync(DIST_DIR, { recursive: true, force: true });
 fs.mkdirSync(DIST_DIR, { recursive: true });
 
@@ -40,6 +44,13 @@ html = html
   .replace('./styles.css', `./styles.css?v=${hashes['styles.css']}`)
   .replace('./app.js', `./app.js?v=${hashes['app.js']}`);
 fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html, 'utf8');
+
+for (const [srcRel, dstRel] of OPTIONAL_STATIC) {
+  const src = path.join(WEB_DIR, srcRel);
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, path.join(DIST_DIR, dstRel));
+  }
+}
 
 // Prevent GitHub Pages Jekyll from hiding dotfiles/folders
 fs.writeFileSync(path.join(DIST_DIR, '.nojekyll'), '\n', 'utf8');
