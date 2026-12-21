@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KeyLease — Scoped AI-Agent Treasury &amp; BN254 Poseidon2 Allowlists on Stellar Protocol 30</title>
+    <meta
+      name="description"
+      content="Live Stellar Testnet Protocol 30 verifier for KeyLease: scoped AI-agent session leases, private BN254 Poseidon2 Merkle vendor allowlists, relayer-friendly x402 settlement, and selective-disclosure receipts."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="header-main">
+          <span class="title-bar" aria-hidden="true"></span>
+          <div>
+            <h1 class="title">KeyLease</h1>
+            <p class="subtitle">
+              Scoped AI-Agent Treasury, Native BN254 Poseidon2 Private Allowlists &amp; x402 Settlement on Stellar Protocol 30
+            </p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span id="rpc-status-badge" class="badge badge-neutral">Connecting to Testnet RPC...</span>
+          <a id="link-expert-contract" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+            Stellar Expert
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/LHorTL/stellar-keylease" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <button id="btn-refresh-rpc" type="button" class="btn btn-primary">Refresh Live RPC</button>
+        </div>
+      </header>
+
+      <section class="metrics-strip" aria-label="Live On-Chain Vault Telemetry">
+        <div class="metric">
+          <span class="metric-label">Vault Balance (Live SAC)</span>
+          <strong id="m-balance" class="metric-value mono">--</strong>
+          <span id="m-balance-sub" class="metric-sub">Native XLM SAC</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Settled via x402</span>
+          <strong id="m-spent" class="metric-value mono">--</strong>
+          <span id="m-spent-sub" class="metric-sub">Total settled volume</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Agent Leases</span>
+          <strong id="m-leases" class="metric-value mono">--</strong>
+          <span id="m-leases-sub" class="metric-sub">Active &amp; kill-switched</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Poseidon2 Allowlist</span>
+          <strong id="m-merkle" class="metric-value mono">--</strong>
+          <span id="m-merkle-sub" class="metric-sub">BN254 Fr · soroban-poseidon</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Circuit Breaker</span>
+          <strong id="m-status" class="metric-value">--</strong>
+          <span id="m-ledger" class="metric-sub mono">Ledger --</span>
+        </div>
+      </section>
+
+      <div id="rpc-notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <main class="tabs-shell">
+        <div
+          class="tablist"
+          role="tablist"
+          focusgroup="tablist nomemory"
+          aria-label="KeyLease Inspector Sections"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="tab-overview"
+            aria-selected="true"
+            focusgroupstart
+            data-panel="panel-overview"
+          >
+            Overview &amp; Leases
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-guardrails"
+            aria-selected="false"
+            data-panel="panel-guardrails"
+          >
+            Live Adversarial Guardrails
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-x402"
+            aria-selected="false"
+            data-panel="panel-x402"
+          >
+            x402 &amp; Receipt Verifier
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-ledger"
+            aria-selected="false"
+            data-panel="panel-ledger"
+          >
+            On-Chain Ledger &amp; MCP
+          </button>
+        </div>
+
+        <div class="panels-stack">
+          <!-- TAB 1: Overview & Leases -->
+          <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+            <div class="panel-inner">
+              <div class="section-head">
+                <h2>Deployed Protocol 30 Contract Identity</h2>
+                <span class="muted mono" id="overview-rpc-latency">Source: soroban-testnet.stellar.org</span>
+              </div>
+
+              <dl class="kv-grid">
+                <div class="kv-item">
+                  <dt>Contract ID</dt>
+                  <dd class="mono break-all" id="kv-contract">--</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>WASM SHA-256 &amp; Size</dt>
+                  <dd class="mono break-all" id="kv-wasm">--</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Native XLM SAC</dt>
+                  <dd class="mono break-all" id="kv-sac">--</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>BN254 Poseidon2 Vendor Root</dt>
+                  <dd class="mono break-all" id="kv-root">--</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Vault Owner (Cold Key)</dt>
+                  <dd class="mono break-all" id="kv-owner">--</dd>
+                </div>
+                <div class="kv-item">
+                  <dt>Gasless Relayer</dt>
+                  <dd class="mono break-all" id="kv-relayer">--</dd>
+                </div>
+              </dl>
+
+              <div class="section-head section-gap">
+                <h2>On-Chain Agent Session Leases (Live RPC)</h2>
+                <span class="muted">Enforces per-TX cap, rolling epoch budget, expiry, private allowlist, and 1-TX revocation</span>
+              </div>
+
+              <div tabindex="0" role="region" aria-labelledby="leases-caption" class="table-wrapper">
+                <table class="data-table leases-table">
+                  <caption id="leases-caption" class="sr-only">Active and revoked KeyLease agent policies</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Lease</th>
+                      <th scope="col">State</th>
+                      <th scope="col">Per-TX Cap</th>
+                      <th scope="col">Epoch Spend / Cap</th>
+                      <th scope="col">Total Settled</th>
+                      <th scope="col">Tree Depth</th>
+                      <th scope="col">Expires (UTC)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-leases">
+                    <tr>
+                      <td colspan="7" class="muted">Loading live lease states from Stellar Testnet...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="section-head section-gap">
+                <h2>Private BN254 Poseidon2 Vendor Allowlist</h2>
+                <span class="muted">Only the 32-byte Merkle root sits on-chain; vendor identities &amp; ceilings stay private until spend</span>
+              </div>
+
+              <div tabindex="0" role="region" aria-labelledby="vendors-caption" class="table-wrapper">
+                <table class="data-table vendors-table">
+                  <caption id="vendors-caption" class="sr-only">Vendor commitments hashed into the BN254 Poseidon2 Merkle tree</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Vendor Label</th>
+                      <th scope="col">Stellar Address</th>
+                      <th scope="col">Private Vendor Cap</th>
+                      <th scope="col">Poseidon2 Leaf Hash (BN254 Fr)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-vendors"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: Live Adversarial Guardrails -->
+          <section id="panel-guardrails" role="tabpanel" aria-labelledby="tab-guardrails" hidden="until-found">
+            <div class="panel-inner">
+              <div class="section-head">
+                <div>
+                  <h2>Live Stellar Testnet Adversarial Guardrail Probes</h2>
+                  <p class="section-desc">
+                    Zero wallet required. Each probe dynamically stamps a fresh <code class="mono">intent_deadline</code> and calls
+                    <code class="mono">simulateTransaction</code> directly against <code class="mono">soroban-testnet.stellar.org</code>
+                    to prove the deployed Protocol 30 contract deterministically rejects unauthorized agent behavior.
+                  </p>
+                </div>
+                <button id="btn-run-all-probes" type="button" class="btn btn-primary">
+                  Run All 5 Live Testnet Probes
+                </button>
+              </div>
+
+              <div tabindex="0" role="region" aria-labelledby="probes-caption" class="table-wrapper">
+                <table class="data-table probes-table">
+                  <caption id="probes-caption" class="sr-only">Live adversarial simulation probes against Stellar Testnet</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Attack Scenario</th>
+                      <th scope="col">Expected Guardrail</th>
+                      <th scope="col">Live Testnet Result</th>
+                      <th scope="col">Soroban Host Output</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-probes"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: x402 & Receipt Verifier -->
+          <section id="panel-x402" role="tabpanel" aria-labelledby="tab-x402" hidden="until-found">
+            <div class="panel-inner">
+              <div class="section-head">
+                <div>
+                  <h2>x402 (HTTP 402 Payment Required) Live Settlement Trace</h2>
+                  <p class="section-desc">
+                    Autonomous agent pays an x402 API paywall via a permissionless relayer without holding owner keys or gas XLM,
+                    then unlocks the resource via on-chain BN254 Poseidon2 selective-disclosure receipt verification.
+                  </p>
+                </div>
+                <a id="link-x402-tx" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+                  View Settlement TX
+                </a>
+              </div>
+
+              <ol class="flow-list" id="x402-flow-list"></ol>
+
+              <div class="section-head section-gap">
+                <div>
+                  <h2>Interactive Live On-Chain Receipt Verifier</h2>
+                  <p class="section-desc">
+                    Calls <code class="mono">verify_receipt(lease_id, recipient, amount, invoice_nullifier)</code> live on Stellar Testnet.
+                    On-chain storage holds only the 32-byte Poseidon2 commitment — never redundant plaintext terms.
+                  </p>
+                </div>
+                <div class="btn-row">
+                  <button id="btn-verify-valid" type="button" class="btn btn-primary">
+                    Verify Genuine Receipt (4.00 XLM)
+                  </button>
+                  <button id="btn-verify-tampered" type="button" class="btn btn-secondary">
+                    Probe Tampered Amount (3.9999999 XLM)
+                  </button>
+                </div>
+              </div>
+
+              <div id="receipt-verify-output" class="verify-box" aria-live="polite">
+                <span class="muted">Click either button above to execute a live Soroban Testnet RPC call to <code>verify_receipt</code>.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: On-Chain Ledger & MCP -->
+          <section id="panel-ledger" role="tabpanel" aria-labelledby="tab-ledger" hidden="until-found">
+            <div class="panel-inner">
+              <div class="section-head">
+                <h2>Verifiable Stellar Testnet Proof Transactions</h2>
+                <span class="muted">Every transaction below is permanently settled on Stellar Testnet Protocol 30</span>
+              </div>
+
+              <div tabindex="0" role="region" aria-labelledby="tx-caption" class="table-wrapper">
+                <table class="data-table tx-table">
+                  <caption id="tx-caption" class="sr-only">Confirmed Stellar Testnet transactions for KeyLease deployment and x402 demo</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Step</th>
+                      <th scope="col">Ledger</th>
+                      <th scope="col">Transaction Hash</th>
+                      <th scope="col">Explorer</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-txs"></tbody>
+                </table>
+              </div>
+
+              <div class="section-head section-gap">
+                <h2>Why Dedicated Policy Vault vs Smart Account (__check_auth)</h2>
+                <span class="muted">Architecture trade-off explicitly designed for x402 &amp; MCP relayer compatibility</span>
+              </div>
+
+              <div tabindex="0" role="region" aria-labelledby="arch-caption" class="table-wrapper">
+                <table class="data-table arch-table">
+                  <caption id="arch-caption" class="sr-only">Comparison between KeyLease Policy Vault and custom account __check_auth</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Dimension</th>
+                      <th scope="col">KeyLease Policy Vault (Chosen)</th>
+                      <th scope="col">Custom Account (__check_auth)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Gasless Agent Execution</th>
+                      <td>Relayer pays XLM fees; agent never needs funded Stellar account</td>
+                      <td>Requires custom relayer auth wrapper &amp; fee-bump orchestration</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Private Vendor Allowlists</th>
+                      <td>Native Protocol 30 BN254 Poseidon2 Merkle proof checked inline</td>
+                      <td>Large witness payloads complicate wallet/SDK auth entry signing</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Selective-Disclosure Receipts</th>
+                      <td>Persists BN254 Poseidon2 commitment + replay nullifier atomically</td>
+                      <td>Requires separate external accounting contract for x402 proofs</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Instant Revocation &amp; Pause</th>
+                      <td>1-TX <code class="mono">revoke_lease</code> or global <code class="mono">set_paused(true)</code></td>
+                      <td>Key rotation touches primary account signer threshold state</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="section-head section-gap">
+                <h2>Model Context Protocol (MCP) Agent Tooling</h2>
+                <span class="muted">Stdio JSON-RPC 2.0 server (<code class="mono">mcp/keylease-mcp.mjs</code>) — 6 zero-trust tools</span>
+              </div>
+
+              <pre class="code-block mono"><code># Self-test all 6 MCP tools &amp; BN254 Poseidon2 proof generation locally
+npm run test:mcp
+
+# Tools exposed to Claude / Cursor / Antigravity / OpenAI agents:
+# 1. keylease_vault_status      — Live Soroban Testnet vault balance &amp; circuit-breaker check
+# 2. keylease_get_lease         — Live lease policy, caps &amp; rolling epoch budget
+# 3. keylease_check_budget      — Pre-flight safety check before signing an x402 invoice
+# 4. keylease_build_merkle_proof — Computes BN254 Poseidon2 Merkle inclusion proof locally
+# 5. keylease_sign_spend_intent — Signs 193-byte canonical domain-separated Ed25519 intent
+# 6. keylease_verify_receipt    — Verifies on-chain Poseidon2 receipt commitment via RPC</code></pre>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>KeyLease · Built for Stellar Hacks: Full Orbit (Protocol 30 · BN254 Poseidon2 · x402 · MCP)</span>
+        <span class="mono" id="footer-deployed">Deployed: --</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "stellar-keylease",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KeyLease: Scoped AI-Agent Treasury, Native BN254 Poseidon2 Private Vendor Allowlists & x402 Settlement Protocol on Stellar Protocol 30",
+  "scripts": {
+    "test:mcp": "node mcp/keylease-mcp.mjs --self-test",
+    "test:crypto": "node --test shared/poseidon2_bn254.test.mjs",
+    "deploy:testnet": "node scripts/deploy_and_demo.mjs",
+    "demo:x402": "node scripts/demo_x402.mjs",
+    "web:build": "node scripts/build_web.mjs",
+    "test:web": "node scripts/verify_web_e2e.mjs",
+    "test:all": "npm run test:crypto && npm run test:mcp && npm run demo:x402 && npm run test:web"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^14.0.0"
+  }
+}

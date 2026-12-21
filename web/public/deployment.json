@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "1.0.0",
+  "deployedAtIso": "2026-12-21T09:07:11.526Z",
+  "network": "Stellar Testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "protocolVersion": 30,
+  "captiveCoreVersion": "stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)",
+  "contractId": "CDH2QJUVBZVJY3FLW2R2ONH2SUA4ZMZEXYQ6TSVCXDMEILWS5IHY7ULX",
+  "contractExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CDH2QJUVBZVJY3FLW2R2ONH2SUA4ZMZEXYQ6TSVCXDMEILWS5IHY7ULX",
+  "wasmHashHex": "c6e79dd3dace6aea03cc203636978e438da7acc8ec10b472ee3c23576ac17fc9",
+  "wasmBytes": 35475,
+  "token": {
+    "symbol": "XLM",
+    "name": "Native XLM Stellar Asset Contract (SAC)",
+    "decimals": 7,
+    "contractId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "actors": {
+    "owner": {
+      "address": "GA2H3NZBOVAQGQ6TNBLDCOOLD6UJ5VJR6JBHBPODF7BYGGFIYCBY47M2",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/account/GA2H3NZBOVAQGQ6TNBLDCOOLD6UJ5VJR6JBHBPODF7BYGGFIYCBY47M2"
+    },
+    "relayer": {
+      "address": "GA4ZVDOX3RMHB65JJUB3OV243KVJM2KW4GLALLHQKENJGAJWIZ7J7WDG",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/account/GA4ZVDOX3RMHB65JJUB3OV243KVJM2KW4GLALLHQKENJGAJWIZ7J7WDG"
+    },
+    "vendorA": {
+      "label": "DataFeed Pro API (x402)",
+      "address": "GAHEX53J7JNDPMUE3YINHKT3K7OEJDHI6OTEGQSB5IGDSLE52SEIXFJC",
+      "capStroops": "50000000",
+      "capXlm": "5.00",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/account/GAHEX53J7JNDPMUE3YINHKT3K7OEJDHI6OTEGQSB5IGDSLE52SEIXFJC"
+    },
+    "vendorB": {
+      "label": "Compute Node API",
+      "address": "GAROCP4RDUCRYPG5Y472Z4ZTJXPZRTASGXREDGG3J6FZFDHB2ZTZ4624",
+      "capStroops": "20000000",
+      "capXlm": "2.00",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/account/GAROCP4RDUCRYPG5Y472Z4ZTJXPZRTASGXREDGG3J6FZFDHB2ZTZ4624"
+    },
+    "rogueVendor": {
+      "label": "Unapproved Rogue Vendor",
+      "address": "GAQKP4YHYNJXFKQSWC5GRHD7EJYLDXUD4FDJ6WZ5DSAAIV7SK5IQGEWW",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/account/GAQKP4YHYNJXFKQSWC5GRHD7EJYLDXUD4FDJ6WZ5DSAAIV7SK5IQGEWW"
+    },
+    "agentLease1PubkeyHex": "644df23cd17a59d5fcc85478c164c9178f16bc6afaaa13ad7d08103c52028908",
+    "agentLease2PubkeyHex": "987aea1de27940a9d056ccb913bed5b910dbdb15ed2cd6d8dd01db24f5906acb"
+  },
+  "poseidon2Allowlist": {
+    "field": "BN254 Fr (Protocol 30 native soroban-poseidon T=4)",
+    "treeDepth": 1,
+    "vendorRootHex": "0x0015bfe690cc9007edabc870c8bc786ad34aecb026070cd619eaaaeb8f0f0f4a",
+    "leaves": [
+      {
+        "label": "DataFeed Pro API (x402)",
+        "capXlm": "5.00",
+        "leafHex": "0x21dd1763027c90d4a069b6db0d9c94cea7d80a5354ec7db684457c1247494604"
+      },
+      {
+        "label": "Compute Node API",
+        "capXlm": "2.00",
+        "leafHex": "0x042976550c5f5c5eec85b7e47909860c0dd982a391ac6b863d0aab51c9d99b4b"
+      }
+    ],
+    "onChainParityVerified": true
+  },
+  "snapshotState": {
+    "vaultBalanceStroops": "960000000",
+    "totalSpentStroops": "40000000",
+    "totalTxCount": 1,
+    "paused": false,
+    "activeLeaseId": 1,
+    "revokedLeaseId": 2,
+    "lease1ExpiresAt": 1800436010
+  },
+  "x402Trace": {
+    "invoiceId": "INV-2026-X402-001",
+    "priceStroops": "40000000",
+    "priceXlm": "4.00",
+    "vendorLabel": "DataFeed Pro API (x402)",
+    "vendorAddress": "GAHEX53J7JNDPMUE3YINHKT3K7OEJDHI6OTEGQSB5IGDSLE52SEIXFJC",
+    "relayerAddress": "GA4ZVDOX3RMHB65JJUB3OV243KVJM2KW4GLALLHQKENJGAJWIZ7J7WDG",
+    "invoiceNullifierHex": "7e3dbd9afa60ac5fbab15889dc5ea275e255c6114d98830cc4d81d01cab50331",
+    "spendDigestHex": "e7ff9681e84f356f79344b78c6be3ac2223716a2903152d36c3b933ad4771158",
+    "receiptCommitmentHex": "0x14d9f275354721393c33209313321f1ceeb2a5694a46f0d963bd53dcabd9e3ed",
+    "txHash": "8b0b973740b344b6de862aca6a42727fad1e3a78ec8ff7baf2d71a5eb42a65fd",
+    "ledger": 6364073,
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8b0b973740b344b6de862aca6a42727fad1e3a78ec8ff7baf2d71a5eb42a65fd",
+    "step1Status": 402,
+    "step4Status": 200,
+    "verifiedOnChain": true,
+    "tamperedAmountRejected": true,
+    "responsePayload": {
+      "feed": "stellar-protocol30-telemetry",
+      "protocolVersion": 30,
+      "settledAsset": "XLM",
+      "settledStroops": "40000000",
+      "message": "Access granted after cryptographic BN254 Poseidon2 receipt verification on Stellar Testnet."
+    }
+  },
+  "transactions": [
+    {
+      "step": "1. Upload WASM",
+      "label": "upload_wasm",
+      "hash": "44fd8897207fd82d5c414f1f5effb88d7c2cde9d2c2f4c31e2fdde84926385a8",
+      "ledger": 6364067,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/44fd8897207fd82d5c414f1f5effb88d7c2cde9d2c2f4c31e2fdde84926385a8"
+    },
+    {
+      "step": "2. Deploy KeyLease Contract",
+      "label": "deploy_contract",
+      "hash": "07d4eefac23a3028a324143a5690ce15e3c0c8cfcc62b8151f85bd1c7b7bdd06",
+      "ledger": 6364068,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/07d4eefac23a3028a324143a5690ce15e3c0c8cfcc62b8151f85bd1c7b7bdd06"
+    },
+    {
+      "step": "3. Initialize Vault (Native XLM SAC)",
+      "label": "init_vault",
+      "hash": "46c174661b0dff8401e1c042cf1b0fc408323117fe0ac17ff0c675646eb966a3",
+      "ledger": 6364069,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/46c174661b0dff8401e1c042cf1b0fc408323117fe0ac17ff0c675646eb966a3"
+    },
+    {
+      "step": "4. Deposit 100 XLM into Vault",
+      "label": "deposit_100_xlm",
+      "hash": "681bfaac1e963eb7e553c2fc69bcae363d858551ce07bac60a023c7a918bb893",
+      "ledger": 6364070,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/681bfaac1e963eb7e553c2fc69bcae363d858551ce07bac60a023c7a918bb893"
+    },
+    {
+      "step": "5. Grant Lease #1 (Active x402bot)",
+      "label": "grant_lease_1",
+      "hash": "43c9da381480b10f4a401e90b891e5212411d85eb212e2715c4a2ed9f9b60ada",
+      "ledger": 6364071,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/43c9da381480b10f4a401e90b891e5212411d85eb212e2715c4a2ed9f9b60ada"
+    },
+    {
+      "step": "6. Grant Lease #2 (Kill-Switch Demo)",
+      "label": "grant_lease_2",
+      "hash": "02c1bef16d455625ccdc710c9d9af98529c072ccc312fde5ac470a97acbdbd78",
+      "ledger": 6364072,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/02c1bef16d455625ccdc710c9d9af98529c072ccc312fde5ac470a97acbdbd78"
+    },
+    {
+      "step": "7. x402 Relayer Settlement (4 XLM -> Vendor A)",
+      "label": "x402_spend_4_xlm",
+      "hash": "8b0b973740b344b6de862aca6a42727fad1e3a78ec8ff7baf2d71a5eb42a65fd",
+      "ledger": 6364073,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8b0b973740b344b6de862aca6a42727fad1e3a78ec8ff7baf2d71a5eb42a65fd"
+    },
+    {
+      "step": "8. Revoke Lease #2 (1-TX Kill-Switch)",
+      "label": "revoke_lease_2",
+      "hash": "5bea8dafe87f6c85af814e3404178deb2dd50065e7536c15b184a6736a6d51fd",
+      "ledger": 6364074,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/5bea8dafe87f6c85af814e3404178deb2dd50065e7536c15b184a6736a6d51fd"
+    }
+  ],
+  "rpcQueries": {
+    "getVaultXdr": "AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABz6gmlQ5qnGyrtqOnNPqVAcyzJL4h6cqiuNhELtLqD48AAAAJZ2V0X3ZhdWx0AAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "getLease1Xdr": "AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABz6gmlQ5qnGyrtqOnNPqVAcyzJL4h6cqiuNhELtLqD48AAAAJZ2V0X2xlYXNlAAAAAAAAAQAAAAUAAAAAAAAAAQAAAAAAAAAAAAAAAA==",
+    "getLease2Xdr": "AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABz6gmlQ5qnGyrtqOnNPqVAcyzJL4h6cqiuNhELtLqD48AAAAJZ2V0X2xlYXNlAAAAAAAAAQAAAAUAAAAAAAAAAgAAAAAAAAAAAAAAAA==",
+    "verifyReceiptValidXdr": "AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABz6gmlQ5qnGyrtqOnNPqVAcyzJL4h6cqiuNhELtLqD48AAAAOdmVyaWZ5X3JlY2VpcHQAAAAAAAQAAAAFAAAAAAAAAAEAAAASAAAAAAAAAAAOS/dp+lo3soTeENOqe1fcRIzo86ZDQkHqDDksndSIiwAAAAoAAAAAAAAAAAAAAAACYloAAAAADQAAACB+Pb2a+mCsX7qxWIncXqJ14lXGEU2YgwzE2B0ByrUDMQAAAAAAAAAAAAAAAA==",
+    "verifyReceiptTamperedXdr": "AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABz6gmlQ5qnGyrtqOnNPqVAcyzJL4h6cqiuNhELtLqD48AAAAOdmVyaWZ5X3JlY2VpcHQAAAAAAAQAAAAFAAAAAAAAAAEAAAASAAAAAAAAAAAOS/dp+lo3soTeENOqe1fcRIzo86ZDQkHqDDksndSIiwAAAAoAAAAAAAAAAAAAAAACYln/AAAADQAAACB+Pb2a+mCsX7qxWIncXqJ14lXGEU2YgwzE2B0ByrUDMQAAAAAAAAAAAAAAAA=="
+  },
+  "adversarialProbes": [
+    {
+      "id": "exceeds_per_tx_cap",
+      "title": "Over Per-TX Cap (6 XLM > 5 XLM)",
+      "description": "Lease #1 attempts a 6.00 XLM transfer exceeding its 5.00 XLM per-transaction cap.",
+      "expectedErrorName": "ExceedsPerTxCap",
+      "expectedErrorPattern": "Error(Contract, #14)",
+      "verifiedLiveError": "HostError: Error(Contract, #14)",
+      "txXdrBase64": "AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABz6gmlQ5qnGyrtqOnNPqVAcyzJL4h6cqiuNhELtLqD48AAAAQc3BlbmRfd2l0aF9sZWFzZQAAAAkAAAAFAAAAAAAAAAEAAAASAAAAAAAAAAAOS/dp+lo3soTeENOqe1fcRIzo86ZDQkHqDDksndSIiwAAAAoAAAAAAAAAAAAAAAADk4cAAAAACgAAAAAAAAAAAAAAAAL68IAAAAANAAAAIH4zon32MTiZU0Re9ruMvZk0sRNhiwny2jWuKBcDmgnVAAAABQAAAABaWlpaAAAAEAAAAAEAAAABAAAACwQpdlUMX1xe7IW35HkJhgwN2YKjkaxrhj0Kq1HJ2ZtLAAAAEAAAAAEAAAABAAAAAAAAAAEAAAANAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "deadlineByteOffset": 292
+    },
+    {
+      "id": "rogue_vendor_merkle",
+      "title": "Unapproved Rogue Vendor (Poseidon2 Proof Fail)",
+      "description": "Lease #1 attempts to pay 1.00 XLM to a rogue address outside the private BN254 Poseidon2 Merkle root.",
+      "expectedErrorName": "InvalidMerkleProof",
+      "expectedErrorPattern": "Error(Contract, #19)",
+      "verifiedLiveError": "HostError: Error(Contract, #19)",
+      "txXdrBase64": "AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABz6gmlQ5qnGyrtqOnNPqVAcyzJL4h6cqiuNhELtLqD48AAAAQc3BlbmRfd2l0aF9sZWFzZQAAAAkAAAAFAAAAAAAAAAEAAAASAAAAAAAAAAAgp/MHw1NyqhKwumicfyJwsd6D4UafWz0cgARX8ldRAwAAAAoAAAAAAAAAAAAAAAAAmJaAAAAACgAAAAAAAAAAAAAAAAL68IAAAAANAAAAIN9KPkeeXhh2pFD7D+ZmJc4UxNVdhmK1yzNdcIa7pF/BAAAABQAAAABaWlpaAAAAEAAAAAEAAAABAAAACwQpdlUMX1xe7IW35HkJhgwN2YKjkaxrhj0Kq1HJ2ZtLAAAAEAAAAAEAAAABAAAAAAAAAAEAAAANAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "deadlineByteOffset": 292
+    },
+    {
+      "id": "nullifier_replay",
+      "title": "Invoice Nullifier Replay Attack",
+      "description": "Relayer replays the already-settled x402 invoice nullifier on Lease #1.",
+      "expectedErrorName": "NullifierAlreadyUsed",
+      "expectedErrorPattern": "Error(Contract, #17)",
+      "verifiedLiveError": "HostError: Error(Contract, #17)",
+      "txXdrBase64": "AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABz6gmlQ5qnGyrtqOnNPqVAcyzJL4h6cqiuNhELtLqD48AAAAQc3BlbmRfd2l0aF9sZWFzZQAAAAkAAAAFAAAAAAAAAAEAAAASAAAAAAAAAAAOS/dp+lo3soTeENOqe1fcRIzo86ZDQkHqDDksndSIiwAAAAoAAAAAAAAAAAAAAAACYloAAAAACgAAAAAAAAAAAAAAAAL68IAAAAANAAAAIH49vZr6YKxfurFYidxeonXiVcYRTZiDDMTYHQHKtQMxAAAABQAAAABaWlpaAAAAEAAAAAEAAAABAAAACwQpdlUMX1xe7IW35HkJhgwN2YKjkaxrhj0Kq1HJ2ZtLAAAAEAAAAAEAAAABAAAAAAAAAAEAAAANAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "deadlineByteOffset": 292
+    },
+    {
+      "id": "revoked_lease",
+      "title": "Revoked Lease Kill-Switch Enforcement",
+      "description": "Revoked Lease #2 attempts a 1.00 XLM spend after 1-TX owner revocation.",
+      "expectedErrorName": "LeaseRevoked",
+      "expectedErrorPattern": "Error(Contract, #10)",
+      "verifiedLiveError": "HostError: Error(Contract, #10)",
+      "txXdrBase64": "AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABz6gmlQ5qnGyrtqOnNPqVAcyzJL4h6cqiuNhELtLqD48AAAAQc3BlbmRfd2l0aF9sZWFzZQAAAAkAAAAFAAAAAAAAAAIAAAASAAAAAAAAAAAOS/dp+lo3soTeENOqe1fcRIzo86ZDQkHqDDksndSIiwAAAAoAAAAAAAAAAAAAAAAAmJaAAAAACgAAAAAAAAAAAAAAAAL68IAAAAANAAAAIDmJbHXCPlJaJW7m5tXNJjXtAWezD2pVbFw4bWtOzZKWAAAABQAAAABaWlpaAAAAEAAAAAEAAAABAAAACwQpdlUMX1xe7IW35HkJhgwN2YKjkaxrhj0Kq1HJ2ZtLAAAAEAAAAAEAAAABAAAAAAAAAAEAAAANAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "deadlineByteOffset": 292
+    },
+    {
+      "id": "forged_ed25519_sig",
+      "title": "Forged Ed25519 Agent Signature Trap",
+      "description": "Valid vendor, cap, Merkle proof, and fresh nullifier, but invalid 64-byte Ed25519 signature.",
+      "expectedErrorName": "Ed25519HostTrap",
+      "expectedErrorPattern": "Error(Crypto, InvalidInput)",
+      "verifiedLiveError": "HostError: Error(Crypto, InvalidInput)",
+      "txXdrBase64": "AAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABz6gmlQ5qnGyrtqOnNPqVAcyzJL4h6cqiuNhELtLqD48AAAAQc3BlbmRfd2l0aF9sZWFzZQAAAAkAAAAFAAAAAAAAAAEAAAASAAAAAAAAAAAOS/dp+lo3soTeENOqe1fcRIzo86ZDQkHqDDksndSIiwAAAAoAAAAAAAAAAAAAAAAAmJaAAAAACgAAAAAAAAAAAAAAAAL68IAAAAANAAAAIImjHLPDg+uND407YMz9FbwODWsEJcWnXEYnEmwH6/9/AAAABQAAAABaWlpaAAAAEAAAAAEAAAABAAAACwQpdlUMX1xe7IW35HkJhgwN2YKjkaxrhj0Kq1HJ2ZtLAAAAEAAAAAEAAAABAAAAAAAAAAEAAAANAAAAQP////////////////////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAA=",
+      "deadlineByteOffset": 292
+    }
+  ]
+}
